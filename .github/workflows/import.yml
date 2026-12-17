@@ -1,0 +1,28 @@
+name: Import verified public journal
+on:
+  push:
+    branches: [import-verified-v4]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Copy exact verified release into SHA-1 history
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "eeff0dab7740e0e604c56cd4d9ea76cc7961bd32"
+          src="$RUNNER_TEMP/public-journal"
+          git clone --depth 1 --branch main https://github.com/andy-mccann/austell-through-the-years.git "$src"
+          test "$(git -C "$src" rev-parse HEAD)" = "f351f581db28081288f838fe3956dafd107b031fa5376d03f896d186179ec01c"
+          git -C "$src" archive HEAD | tar -x
+          git add -- .github/workflows/validate.yml .gitignore README.md build.py dist tests
+          tree=$(git write-tree)
+          echo "$tree"
+          test "$tree" = "946811d048649d79eb4afc357a9c0a18734f087a"
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Import verified Austell Through Time release f351f58 with Atlas pan fix"
+          git push origin HEAD:main
