@@ -1,0 +1,21 @@
+# The static site in dist/ is tracked. Keep working files outside it.
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+.dev.vars*
+.wrangler/
+.openai/
+*.key
+*.pem
+*.bundle
+*.zip
+*.tar
+/private/
+/research/
+/drafts/
+/backups/

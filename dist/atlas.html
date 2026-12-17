@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Downtown atlas · Austell Through Time</title>
+<meta name="description" content="Find the public school on Sweet Water, follow the tracks and compare downtown Austell in 1923, 1955 and the 2020s.">
+<link rel="stylesheet" href="journal.css">
+<link rel="stylesheet" href="atlas/atlas.css">
+</head>
+<body id="top">
+<div class="frame">
+<header class="top"><a class="brand" href="index.html">Austell <i>Through</i> Time</a>
+<nav aria-label="Main"><a href="index.html">Journal</a><a href="maps.html">Map room</a><a href="atlas.html" aria-current="page">Atlas</a><a href="#sources">Sources</a></nav></header>
+<main>
+<section class="opening">
+<div><div class="eyebrow">Historical atlas</div><h1>Downtown Austell</h1></div>
+<div class="question"><p>“The church with the bell is where the old school was?”</p><a href="bell.html">Read the story behind Lauren’s question</a></div>
+</section>
+<section id="atlas" aria-label="Downtown map comparison">
+<div class="bar">
+<div class="maps">
+<label class="pick"><span class="sr">First layer</span><select id="a"></select></label>
+<button id="swap" aria-label="Swap layers" title="Swap layers"><svg viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg></button>
+<label class="pick" id="second"><span class="sr">Second layer</span><select id="b"></select></label>
+</div>
+<div class="modes" role="group" aria-label="Comparison mode">
+<button data-mode="split" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 1v22M6 8v8M9 8v8"/></svg>Swipe</button>
+<button data-mode="blend" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/></svg>Blend</button>
+<button data-mode="single" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/></svg>Single</button>
+</div>
+</div>
+<div id="stage" tabindex="0" role="region" aria-label="Interactive atlas. Pan with arrow keys and zoom with plus or minus. Home resets the view.">
+<div class="pane" id="under"></div><div class="pane" id="over"></div>
+<div id="spot" hidden></div>
+<div id="divider" role="slider" tabindex="0" aria-label="Swipe divider" aria-valuemin="0" aria-valuemax="100"><span><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span></div>
+<div class="controls"><button id="plus" aria-label="Zoom in" title="Zoom in">+</button><button id="minus" aria-label="Zoom out" title="Zoom out">−</button><button id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4v6h6"/></svg></button></div>
+<div class="compass" aria-label="North is up">N<svg viewBox="0 0 24 30"><path d="M12 2L3 27l9-6 9 6Z"/><path d="M12 2V21L3 27Z" fill="currentColor"/></svg></div>
+<div id="scale"></div><button id="mark" aria-pressed="true" title="Show or hide approximate location" aria-label="Show approximate location"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2"/></svg></button>
+<button id="expand" title="Expand map" aria-label="Expand map"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<div id="fade" hidden><label for="opacity">First layer</label><input id="opacity" type="range" value="50" min="0" max="100"><output for="opacity" id="pct">50%</output></div>
+<div id="message" role="status" hidden></div>
+</div>
+<div class="credit"><span><span id="credits"></span><span id="satcredit" hidden><br><a href="https://cloudless.eox.at/">EOxCloudless</a> by <a href="https://eox.at/">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2024) · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></span></span><a href="#sources" id="accuracy">Alignment &amp; sources</a></div>
+<div class="stops" aria-label="Explore locations"><span class="eyebrow">Find a place</span><div id="places"></div></div>
+<div class="field" aria-live="polite"><div><h2 id="name"></h2><a id="sheetlink"></a></div><p id="note"></p></div>
+</section>
+<section id="sources">
+<h2>Reading the layers</h2>
+<div class="columns">
+<div><p>Drag the divider to compare years. Choose <b>Blend</b> to change the first layer’s opacity or <b>Single</b> for an uninterrupted view. Drag to move, pinch or double-click to zoom. On a keyboard, focus the map and use the arrow keys and + or −.</p>
+<p>The dashed circle marks a search area. Use the circle button to hide it. Streets have shifted, especially the bend in Love. Checks at other landmarks differed by about 5 to 8 meters across the three sheets and 7 meters on the Cobb photograph, measured as root mean square error. A particular corner can be farther off. Hatching marks gaps in coverage.</p>
+<p>Read <a href="bell.html">the school investigation</a> or follow <a href="tracks.html">the railroad story</a>. The 1923 public school faced Sweet Water. <a href="https://dlg.usg.edu/record/dlg_vang_cob532">Washington Street School</a>, which served Black pupils during segregation, has its own history.</p></div>
+<div class="records">
+<p><a href="maps.html#four">January 1923 · Sanborn Map Company</a><br>Portions of sheets 1, 2 and 4, rotated, scaled and joined for comparison. Check the <a href="https://dlg.usg.edu/record/dlg_sanb_austell-1923">five original sheets</a> at the seams. Sanborn is a trademark of the Sanborn Map Company, a subsidiary of EDR. This journal is independent of both.</p>
+<p><b>March 29, 1955 · Aerial photography</b><br>U.S. Agricultural Stabilization and Conservation Service, Aerial Photography Division, 1:20,000. <a href="https://dlg.usg.edu/record/gyca_gaphind_cobb-1955">Cobb JL-6P-21</a> covers the school and depot. <a href="https://dlg.usg.edu/record/gyca_gaphind_douglas-1955">Douglas JU-6P-22</a> covers the tracks but cuts off the school. The print reads 22, while the catalog labels canvas 22 as JU-6P-119. Both photos are cropped and contrast adjusted.</p>
+<p>Maps and photographs from the University of Georgia Libraries, Map and Government Information Library, Athens, via the Digital Library of Georgia.</p>
+<p><a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer">October 2023 · USDA NAIP</a><br>USGS The National Map. The reference area intersects flights from October 4 and 7. Use this aerial layer to compare streets and roofs.</p>
+<p><a href="https://maps.eox.at/">2024 · Sentinel-2 cloudless</a><br>Annual satellite mosaic by <a href="https://cloudless.eox.at/">EOX IT Services GmbH</a>. Contains modified Copernicus Sentinel data 2024. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. At roughly 10 meters per pixel, use this for neighborhood patterns.</p>
+</div></div></section>
+</main>
+<footer><span>Austell Through Time &nbsp; / &nbsp; Cobb County, Georgia</span><a href="#top">Back to top</a></footer>
+</div><script src="atlas/atlas.js"></script></body></html>
