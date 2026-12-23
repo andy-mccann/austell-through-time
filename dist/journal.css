@@ -151,3 +151,12 @@ footer{align-items:center;text-align:center}
 .identity p{margin-left:-44px}
 }
 @media(max-width:600px){.opening .question a[href="#sources"]{display:inline}}
+@media(max-width:460px){
+.identity{align-items:flex-start}
+.identity img{width:28px;height:28px}
+.identity p{margin:10px 0 0 -36px}
+.top nav{grid-template-columns:max-content max-content max-content;column-gap:4vw}
+.address{padding-inline:4px}
+.address a{font-size:clamp(.84rem,4.2vw,1.12rem)}
+}
+@media(max-width:365px){.top nav a,.top nav button{font-size:.83rem}}
