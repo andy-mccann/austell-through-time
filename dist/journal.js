@@ -39,6 +39,7 @@ document.querySelectorAll('[data-photo]').forEach(button => {
   button.onclick = () => {
     photo.src = button.dataset.photo;
     photo.alt = button.querySelector('img').alt;
+    photo.setAttribute("aria-label","Toggle image zoom · "+photo.alt);
     light.classList.remove('zoom');
     light.showModal();
     light.scrollTo(0,0);
@@ -105,3 +106,27 @@ if(select('#sheet')){
   window.addEventListener('resize',()=>zoom(scale));
   showSheet();
 }
+document.querySelectorAll('[data-copy]').forEach(button => {
+  const label = button.textContent;
+  button.setAttribute('aria-live','polite');
+  button.onclick = async () => {
+    const value = button.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(value);
+      button.textContent = 'Copied!';
+      setTimeout(() => { button.textContent = label; }, 2200);
+    } catch {
+      window.prompt(label, value);
+    }
+  };
+});
+photo.tabIndex = 0;
+photo.setAttribute('role','button');
+photo.setAttribute('aria-label','Toggle image zoom');
+photo.onkeydown = event => {
+  if(event.key === 'Enter' || event.key === ' '){
+    event.preventDefault();
+    light.classList.toggle('zoom');
+    light.scrollTo((light.scrollWidth-light.clientWidth)/2,(light.scrollHeight-light.clientHeight)/2);
+  }
+};

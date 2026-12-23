@@ -1,20 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Downtown atlas · Austell Through Time</title>
-<meta name="description" content="Find the public school on Sweet Water, follow the tracks and compare downtown Austell in 1923, 1955 and the 2020s.">
-<link rel="stylesheet" href="journal.css">
-<link rel="stylesheet" href="atlas/atlas.css">
-</head>
-<body id="top">
-<div class="frame">
-<header class="top"><a class="brand" href="index.html">Austell <i>Through</i> Time</a>
-<nav aria-label="Main"><a href="index.html">Journal</a><a href="maps.html">Map room</a><a href="atlas.html" aria-current="page">Atlas</a><a href="#sources">Sources</a></nav></header>
-<main>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downtown atlas · Austell Through Time</title><meta name="description" content="Find the public school on Sweet Water, follow the tracks and compare downtown Austell in 1923, 1955 and the 2020s.">
+<link rel="canonical" href="https://austellthroughtime.com/atlas"><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="avatar.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Austell Through Time">
+<meta property="og:title" content="Downtown atlas"><meta property="og:url" content="https://austellthroughtime.com/atlas">
+<meta property="og:description" content="Find the public school on Sweet Water, follow the tracks and compare downtown Austell in 1923, 1955 and the 2020s.">
+<meta property="og:image" content="https://austellthroughtime.com/avatar.png"><meta property="og:image:alt" content="The Austell Through Time A monogram with railroad ties">
+<meta name="twitter:card" content="summary"><link rel="stylesheet" href="journal.css"><script defer src="search-index.js"></script><script defer src="journal.js"></script><link rel="stylesheet" href="atlas/atlas.css"><script defer src="atlas/atlas.js"></script></head>
+<body id="top"><div class="frame"><a class="skip" href="#main">Skip to content</a><header class="top"><div class="identity"><img src="mark.svg" width="48" height="48" alt=""><div><a class="brand" href="index.html">Austell <i>Through</i> Time</a><p><strong>Every place has a story.</strong> These are Austell’s.</p></div></div>
+<nav aria-label="Main"><a href="index.html" >Journal</a>
+<a href="maps.html" >Map room</a><a href="atlas.html" aria-current="page">Atlas</a>
+<a href="share.html" >Share Your Story</a><button data-open="about">About</button>
+<button class="search" aria-label="Search the journal" data-open="search"><span class="glass"></span><span>Search</span></button></nav></header>
+<main id="main">
 <section class="opening">
 <div><div class="eyebrow">Historical atlas</div><h1>Downtown Austell</h1></div>
-<div class="question"><p>“The church with the bell is where the old school was?”</p><a href="bell.html">Read the story behind Lauren’s question</a></div>
+<div class="question"><p>“The church with the bell is where the old school was?”</p><a href="bell.html">Read the story behind Lauren’s question</a> · <a href="#sources">Sources</a></div>
 </section>
 <section id="atlas" aria-label="Downtown map comparison">
 <div class="bar">
@@ -58,5 +59,14 @@
 <p><a href="https://maps.eox.at/">2024 · Sentinel-2 cloudless</a><br>Annual satellite mosaic by <a href="https://cloudless.eox.at/">EOX IT Services GmbH</a>. Contains modified Copernicus Sentinel data 2024. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. At roughly 10 meters per pixel, use this for neighborhood patterns.</p>
 </div></div></section>
 </main>
-<footer><span>Austell Through Time &nbsp; / &nbsp; Cobb County, Georgia</span><a href="#top">Back to top</a></footer>
-</div><script src="atlas/atlas.js"></script></body></html>
+<footer><div><b>Austell Through Time</b> · Austell, Georgia<p><strong>Every place has a story.</strong> These are Austell’s.</p></div>
+<div><a href="share.html">Share Your Story</a><br><a href="mailto:hello@austellthroughtime.com">hello@austellthroughtime.com</a></div>
+<div><button data-copy="https://austellthroughtime.com/atlas">Copy page link</button><br><a href="#top">Back to top</a></div></footer></div>
+<dialog id="about" aria-label="About the journal"><button class="close" aria-label="Close">×</button>
+<h2>About the journal</h2><p>We’re Andy and Lauren. Put an old photograph of Austell in front of us and pretty soon we’re trying to figure out where the photographer stood. Is that the church we pass on our walks? Where did the school go?</p>
+<p>We follow those questions through maps, council minutes and the memories of people who were there. You’ll find sources and image credits with each history. Our short fiction gives Clyde and his dog Squirrel the run of the same streets.</p>
+<p><a href="share.html">Share Your Story</a> or write to <a href="mailto:hello@austellthroughtime.com">hello@austellthroughtime.com</a> with a general question.</p><p>For personal reading.</p></dialog>
+<dialog id="search" aria-label="Search the journal"><button class="close" aria-label="Close">×</button><h2>Search the journal</h2>
+<input type="search" id="query" placeholder="Try Sweetwater, eggs or Clyde" aria-label="Search stories and maps"><div id="results" aria-live="polite"></div></dialog>
+<dialog id="light" aria-label="Image detail"><button class="close" aria-label="Close">×</button><img alt=""></dialog>
+</body></html>

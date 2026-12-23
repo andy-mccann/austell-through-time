@@ -113,3 +113,41 @@ nav{gap:3.6vw}nav a,nav button{font-size:.93rem}.search{padding-left:4vw}
 .chapters a{font-size:.96rem;text-decoration:underline;text-decoration-color:var(--rule);color:var(--rust)}
 .chapters ~ h2{scroll-margin-top:26px}
 .chapters ~ h2 + p:first-letter,.chapters ~ h2 + figure + p:first-letter{float:left;font:700 3.55rem/.92 Display,serif;color:var(--rust);padding:4px 7px 0 0}
+
+/* Masthead, invitations and sharing */
+.identity{display:flex;align-items:center;gap:14px}
+.identity p,footer p{font:italic 1rem/1.5 Journal,Georgia,serif;margin-top:5px}
+.identity strong,footer strong{font:700 1em Sans,sans-serif}
+.top nav,.links,footer{flex-wrap:wrap}
+.top nav{justify-content:center;gap:6px clamp(14px,2vw,32px)}
+.top nav>*{display:flex;align-items:center;min-height:40px}
+.skip{position:absolute;top:-120px;background:var(--paper);padding:12px;z-index:10}
+.skip:focus{top:0}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px;box-shadow:0 0 0 4px var(--paper)}
+[data-copy]{text-decoration:underline;text-underline-offset:4px;font-weight:bold;color:var(--rust);min-height:38px}
+a[href^="mailto:"]{overflow-wrap:anywhere}
+.address,.invite{padding:28px clamp(16px,4vw,44px);border-block:1px solid var(--rule);margin:32px auto 54px;background:#f3efdf}
+.address{text-align:center}
+.address a{font:700 clamp(1rem,4vw,1.6rem) Sans,sans-serif}
+.address button{display:block;margin:12px auto 0}
+.invite h2{margin:0 0 18px;font-size:2rem}
+.invite small{font:1rem/1.5 Sans,sans-serif}
+.letters{margin-bottom:64px}
+#light img:focus-visible{outline-color:var(--paper)}
+@media(min-width:801px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}}
+@media(max-width:1100px){.top{flex-direction:column;gap:10px}.identity{text-align:center}}
+@media(max-width:630px){
+.identity{gap:8px}.identity img{width:36px;height:36px}
+.identity .brand{font-size:clamp(1.4rem,7.3vw,2.6rem)}
+.identity p{font-size:clamp(.77rem,3.25vw,.98rem)}
+.top nav{gap:2px 16px}.top nav .search{padding:0;border:0}
+.top nav a,.top nav button{font-size:.92rem}
+footer{align-items:center;text-align:center}
+}
+@media(max-width:460px){
+.top nav{display:grid;grid-template-columns:auto auto auto;gap:0 6vw;justify-items:center}
+.top nav .search span:last-child{display:inline}
+.top nav .search{gap:6px}
+.identity p{margin-left:-44px}
+}
+@media(max-width:600px){.opening .question a[href="#sources"]{display:inline}}
