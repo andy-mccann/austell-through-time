@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape
 import json
+import hashlib
 import re
 
 root = Path(__file__).parent / 'dist'
@@ -81,6 +82,10 @@ prompts = {
     'tracks': 'If you stepped off the train in Austell, where did you go first? We’d love to hear the names you remember above the shop doors.'
 }
 
+def asset(name):
+    version = hashlib.sha256((root/name).read_bytes()).hexdigest()[:12]
+    return f'{name}?v={version}'
+
 def page(filename,title,description,main):
     canonical = domain + ('' if filename=='index.html' else filename[:-5])
     image,alt = 'avatar.png','The Austell Through Time A monogram with railroad ties'
@@ -98,7 +103,7 @@ def page(filename,title,description,main):
     write(filename,f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · Austell Through Time</title><meta name="description" content="{escape(description)}">
-{social}<link rel="stylesheet" href="journal.css"><script defer src="search-index.js"></script><script defer src="journal.js"></script>{extra}</head>
+{social}<link rel="stylesheet" href="{asset('journal.css')}"><script defer src="{asset('search-index.js')}"></script><script defer src="{asset('journal.js')}"></script>{extra}</head>
 <body><div class="frame"><a class="skip" href="#main">Skip to content</a><header class="top"><div class="identity"><img src="mark.svg" width="48" height="48" alt=""><div><a class="brand" href="index.html">Austell <i>Through</i> Time</a><p>{tagline}</p></div></div>
 <nav aria-label="Main"><a href="index.html" {active if filename=="index.html" else ""}>Journal</a>
 <a href="maps.html" {active if filename=="maps.html" else ""}>Map room</a><a href="atlas.html" {active if filename=="atlas.html" else ""}>Atlas</a>
